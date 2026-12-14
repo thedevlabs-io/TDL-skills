@@ -1,0 +1,36 @@
+{
+  "sources": [
+    {
+      "name": "tstack",
+      "url": "https://github.com/t3dotgg/tstack.git",
+      "ref": "main",
+      "path": "",
+      "audited_sha": null,
+      "audited_on": null
+    },
+    {
+      "name": "caveman",
+      "url": "https://github.com/JuliusBrussee/caveman.git",
+      "ref": "main",
+      "path": "",
+      "audited_sha": null,
+      "audited_on": null
+    },
+    {
+      "name": "pstack",
+      "url": "https://github.com/cursor/plugins.git",
+      "ref": "main",
+      "path": "pstack",
+      "audited_sha": "0317eb8",
+      "audited_on": null
+    },
+    {
+      "name": "mattpocock-skills",
+      "url": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "",
+      "audited_sha": null,
+      "audited_on": null
+    }
+  ]
+}

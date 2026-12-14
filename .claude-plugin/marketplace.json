@@ -1,0 +1,68 @@
+{
+  "name": "tdl-skills",
+  "owner": {
+    "name": "thedevlabs.io"
+  },
+  "description": "Agent skills, subagents and Claude Code config from thedevlabs.io.",
+  "plugins": [
+    {
+      "name": "tdl-skills",
+      "source": "./",
+      "strict": false,
+      "description": "Published TDL skills.",
+      "skills": [
+        "./skills/planning/build",
+        "./skills/planning/kickoff",
+        "./skills/planning/plan",
+        "./skills/planning/prototype",
+        "./skills/quality/correct",
+        "./skills/quality/debug-methodically",
+        "./skills/quality/dependency-security-audit",
+        "./skills/quality/review",
+        "./skills/quality/tdd",
+        "./skills/quality/write-tests",
+        "./skills/quality/yagni",
+        "./skills/setup/profile-me",
+        "./skills/shipping/cleanup",
+        "./skills/shipping/mobile-release",
+        "./skills/shipping/publish",
+        "./skills/shipping/release",
+        "./skills/shipping/release-status",
+        "./skills/shipping/ship-pr",
+        "./skills/workflow/caveman",
+        "./skills/workflow/handoff",
+        "./skills/workflow/ketchup",
+        "./skills/workflow/unslop",
+        "./skills/workflow/wizard"
+      ],
+      "agents": [
+        "./agents/code-reviewer.md",
+        "./agents/debugger.md",
+        "./agents/implementer.md",
+        "./agents/tech-researcher.md"
+      ]
+    },
+    {
+      "name": "tdl-skills-experimental",
+      "source": "./",
+      "strict": false,
+      "description": "Experimental TDL skills. They may change or disappear between commits.",
+      "skills": [
+        "./experimental/content/motion-graphics",
+        "./experimental/planning/architect",
+        "./experimental/planning/reframe",
+        "./experimental/planning/sharpen",
+        "./experimental/quality/blast-radius",
+        "./experimental/quality/typescript-best-practices",
+        "./experimental/setup/automate-me",
+        "./experimental/setup/upstream-watch",
+        "./experimental/shipping/local-ci",
+        "./experimental/workflow/recall",
+        "./experimental/workflow/session-cost",
+        "./experimental/workflow/show-me-your-work",
+        "./experimental/workflow/teach",
+        "./experimental/workflow/technical-writing"
+      ]
+    }
+  ]
+}

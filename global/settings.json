@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "defaultMode": "auto",
+    "allow": [
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git branch:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(gh:*)",
+      "Bash(glab:*)",
+      "Bash(npm test:*)",
+      "Bash(npm run:*)",
+      "Bash(pnpm:*)",
+      "Bash(yarn:*)",
+      "Bash(pytest:*)",
+      "Bash(uv:*)",
+      "Bash(ruff:*)",
+      "Bash(tsc:*)",
+      "Bash(tldr:*)"
+    ],
+    "deny": [
+      "Bash(rm -rf:*)",
+      "Bash(rm -fr:*)",
+      "Bash(sudo rm:*)",
+      "Bash(git commit --no-verify:*)",
+      "Bash(git push --no-verify:*)"
+    ],
+    "ask": [
+      "Bash(git reset --hard:*)",
+      "Bash(git clean:*)",
+      "Bash(git checkout -- :*)"
+    ]
+  },
+  "effortLevel": "medium",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c 'for H in \"${CLAUDE_PROJECT_DIR:-}/hooks\" \"${CLAUDE_PROJECT_DIR:-}/.claude/hooks\" \"$HOME/.claude/hooks\"; do [ -x \"$H/redact-env.sh\" ] && exec \"$H/redact-env.sh\"; done; exit 0'"
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c 'for H in \"${CLAUDE_PROJECT_DIR:-}/hooks\" \"${CLAUDE_PROJECT_DIR:-}/.claude/hooks\" \"$HOME/.claude/hooks\"; do [ -x \"$H/protect-paths.sh\" ] && exec \"$H/protect-paths.sh\"; done; exit 0'"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c 'for H in \"${CLAUDE_PROJECT_DIR:-}/hooks\" \"${CLAUDE_PROJECT_DIR:-}/.claude/hooks\" \"$HOME/.claude/hooks\"; do [ -x \"$H/block-no-verify.sh\" ] && exec \"$H/block-no-verify.sh\"; done; exit 0'"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c 'for H in \"${CLAUDE_PROJECT_DIR:-}/hooks\" \"${CLAUDE_PROJECT_DIR:-}/.claude/hooks\" \"$HOME/.claude/hooks\"; do [ -x \"$H/format-after-edit.sh\" ] && exec \"$H/format-after-edit.sh\"; done; exit 0'"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c 'for H in \"${CLAUDE_PROJECT_DIR:-}/hooks\" \"${CLAUDE_PROJECT_DIR:-}/.claude/hooks\" \"$HOME/.claude/hooks\"; do [ -x \"$H/profile-reminder.sh\" ] && exec \"$H/profile-reminder.sh\"; done; exit 0'"
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "sh -c 'for S in \"${CLAUDE_PROJECT_DIR:-}/statusline-command.sh\" \"${CLAUDE_PROJECT_DIR:-}/.claude/statusline-command.sh\" \"$HOME/.claude/statusline-command.sh\"; do [ -x \"$S\" ] && exec \"$S\"; done; exit 0'"
+  }
+}
