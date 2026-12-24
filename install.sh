@@ -105,7 +105,8 @@ link() { # link <src> <target> <label>
     warn "left alone" "$label (a real file or folder is already there; move it and re-run)"
     return
   fi
-  if [ -L "$target" ] && ! points_into_repo "$target"; then
+  # A clone that has moved leaves dead links behind. They hold nothing, so they are replaced below.
+  if [ -e "$target" ] && ! points_into_repo "$target"; then
     warn "left alone" "$label (your own link to $(readlink "$target"); move it and re-run)"
     return
   fi

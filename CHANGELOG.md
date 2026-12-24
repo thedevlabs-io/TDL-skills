@@ -5,6 +5,8 @@ they are promoted. Dates are DD/MM/YYYY.
 
 ## Unreleased
 
+- `./install.sh --apply` replaces links that lead nowhere, so it repairs an install whose clone
+  has moved. Before, it left them alone as your own links.
 - `review`, `ketchup`, `reframe` and `sharpen` also start when a request matches their
   description, not only when typed. Their descriptions now name the phrases that trigger
   them. `build`, `correct` and `automate-me` stay slash only, and their
