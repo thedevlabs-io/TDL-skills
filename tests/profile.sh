@@ -151,6 +151,16 @@ printf '# Sam - personal profile\n' > "$H/.claude/user.md"
 out=$(install --config --profile)
 check "a profile kept in ~/.claude is ok" 'printf "%s" "$out" | grep -q "ok.*~/.claude/user.md (claude)" && ! printf "%s" "$out" | grep -q "user.md (claude) exists"'
 
+printf '\n8. Links after the clone has moved\n'
+new_home; install --apply --config >/dev/null
+mkdir "$H/mine"
+ln -sfn "$ROOT/old-clone/skills/planning/plan" "$H/.claude/skills/plan"
+ln -sfn "$ROOT/old-clone/hooks" "$H/.claude/hooks"
+ln -sfn "$H/mine" "$H/.claude/skills/build"
+install --apply --config >/dev/null
+check "dead links to the old clone are replaced" '[ "$(readlink "$H/.claude/skills/plan")" = "$REPO/skills/planning/plan" ] && [ "$(readlink "$H/.claude/hooks")" = "$REPO/hooks" ]'
+check "the user's own link that works is left alone" '[ "$(readlink "$H/.claude/skills/build")" = "$H/mine" ]'
+
 printf '\n-----------------------------------------\n'
 printf 'pass %s   fail %s\n' "$pass" "$fail"
 [ "$fail" -eq 0 ]

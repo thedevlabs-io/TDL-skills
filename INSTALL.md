@@ -169,4 +169,4 @@ cd ~/.tdl-skills
 | `--uninstall` | Remove only the links that point back at this clone |
 
 Each skill is a symlink, so `git pull` updates it in place. After a pull that adds, renames or
-promotes a skill, run `./install.sh --apply` again with the same flags.
+promotes a skill, or after you move the clone, run `./install.sh --apply` again with the same flags.

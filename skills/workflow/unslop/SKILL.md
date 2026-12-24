@@ -44,7 +44,7 @@ Each entry gives the tell, what it conveys to the reader, and the fix.
 
 ### Style
 
-13. **Em dash habit.** Several em dashes per page. Conveys: one of the most recognized model habits. Fix: most become a period or a comma. Keep one where nothing else works.
+13. **Em dash habit.** Several em dashes per page. Conveys: one of the most recognized model habits. Fix: a period or a comma.
 14. **Colon as a drumroll.** "Here's the thing: ..." Conveys: a build-up before an ordinary point. Fix: say the point. Colons before lists and examples are fine.
 15. **Label bullets that repeat the line.** "**Performance:** Performance improved by..." Conveys: a template that someone filled in, not an argument. Fix: prose, or a plain list.
 16. **Decorative formatting.** Bold on every term, headings over two-sentence sections, emoji on bullets, Title Case headings. Conveys: structure used as decoration. Fix: sentence-case headings, bold only for what the reader must not miss, no decorative emoji.
