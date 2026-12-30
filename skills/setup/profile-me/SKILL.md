@@ -91,8 +91,9 @@ in step 3 warns when a file goes over.
 ## 3. Wire it into each harness
 
 Run `scripts/wire-profile.sh` from this skill's folder as a dry run, and show the user what it
-reports. Then run it again with `--apply`. From a clone of TDL-skills,
-`./install.sh --profile` and `./install.sh --apply --profile` do the same.
+reports. Then run it again with `--apply`. `./install.sh --profile` in a clone of TDL-skills runs
+the same script, but it also updates the skill links: with `--apply` and without the flags used at
+install, it removes the experimental and personal skills.
 
 | Harness | File | How |
 |---|---|---|

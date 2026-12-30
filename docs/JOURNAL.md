@@ -27,7 +27,8 @@ Format and the comment allow-list live in `global/docs/code-journal.md`. Newest 
   a home-folder file from its global instructions. Gemini CLI rejects an import from
   `~/.gemini/GEMINI.md` that resolves outside `~/.gemini` (`validateImportPath`). Copilot CLI
   skips `~/` and absolute references. Codex and labd follow no imports. So those harnesses get
-  a copy between marker lines, and a profile edit needs `install.sh --apply --profile` again.
+  a copy between marker lines, and a profile edit needs `wire-profile.sh --apply` again. Not
+  `install.sh --apply --profile`: that run also removes skill links whose tier flag is missing.
 - Global instruction files that win over the obvious one: Codex reads `AGENTS.override.md`
   when it has content; labd reads `~/.labd/AGENTS.md` when it has text, else
   `~/.agents/AGENTS.md`; opencode reads `~/.claude/CLAUDE.md` only while
