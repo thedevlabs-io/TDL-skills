@@ -124,8 +124,15 @@ Claude Code they can type `/` to see the skills.
 cd ~/.tdl-skills && git pull --ff-only && ./install.sh --apply <same flags as before>
 ```
 
-After the user edits `~/.agents/user.md` or `SOUL.md`, run `./install.sh --apply --profile`
-to refresh the copies in each agent's instructions.
+After the user edits `~/.agents/user.md` or `SOUL.md`, refresh the copies in each agent's
+instructions with:
+
+```sh
+~/.tdl-skills/skills/setup/profile-me/scripts/wire-profile.sh --apply
+```
+
+It changes nothing else. `./install.sh --apply --profile` also updates the skill links, so without
+the other flags of the install it removes the experimental and personal ones.
 
 Skills are symlinked, so a pull updates existing skills straight away. The re-run picks up
 skills that were added, renamed or promoted, and removes links to ones that are gone.

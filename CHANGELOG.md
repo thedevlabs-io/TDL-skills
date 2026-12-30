@@ -18,8 +18,8 @@ they are promoted. Dates are DD/MM/YYYY.
 - `profile-me` asks your name and your agent's name first, writes `~/.agents/user.md` and
   `~/.agents/SOUL.md`, and wires both into the global instructions of Claude Code, Codex CLI,
   Gemini CLI, Copilot CLI, opencode and labd without overwriting what is there. It no longer
-  needs Claude Code. After you edit either file, `./install.sh --apply --profile` refreshes the
-  copies.
+  needs Claude Code. After you edit either file, `wire-profile.sh --apply` in the skill's
+  `scripts/` folder refreshes the copies and leaves your skill links alone.
 - `cleanup` counts a rebased or squash-merged commit as merged only when `git cherry` marks
   it `-` or a merged PR's head contains it; a matching subject is only a hint. It may remove a
   worktree whose only changes are generated files, with `git worktree remove --force`. It

@@ -161,6 +161,15 @@ install --apply --config >/dev/null
 check "dead links to the old clone are replaced" '[ "$(readlink "$H/.claude/skills/plan")" = "$REPO/skills/planning/plan" ] && [ "$(readlink "$H/.claude/hooks")" = "$REPO/hooks" ]'
 check "the user's own link that works is left alone" '[ "$(readlink "$H/.claude/skills/build")" = "$H/mine" ]'
 
+printf '\n9. A refresh after a profile edit\n'
+new_home; make_profile
+install --apply --experimental --profile >/dev/null
+before=$(ls "$H/.claude/skills" "$H/.agents/skills")
+printf '\n2. Edited later.\n' >> "$H/.agents/user.md"
+wire --apply >/dev/null
+check "wire-profile refreshes the copies" 'grep -q "2. Edited later." "$H/.codex/AGENTS.md"'
+check "wire-profile keeps the experimental skills" '[ -n "$before" ] && [ "$(ls "$H/.claude/skills" "$H/.agents/skills")" = "$before" ]'
+
 printf '\n-----------------------------------------\n'
 printf 'pass %s   fail %s\n' "$pass" "$fail"
 [ "$fail" -eq 0 ]
